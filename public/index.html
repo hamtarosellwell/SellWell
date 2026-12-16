@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Sellwell">
+  <title>Sellwell</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #d8dee6;
+      background-image: -webkit-repeating-linear-gradient(0deg, rgba(255,255,255,0.25) 0px, rgba(255,255,255,0.25) 1px, transparent 1px, transparent 6px);
+      background-image: repeating-linear-gradient(90deg, rgba(255,255,255,0.25) 0px, rgba(255,255,255,0.25) 1px, transparent 1px, transparent 6px);
+      color: #222;
+      height: 100vh;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-direction: column;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .navbar {
+      height: 54px;
+      background: -webkit-linear-gradient(top, #6d96c7 0%, #3b6ba5 50%, #2a568f 51%, #1f4578 100%);
+      background: linear-gradient(to bottom, #6d96c7 0%, #3b6ba5 50%, #2a568f 51%, #1f4578 100%);
+      border-bottom: 1px solid #132c4f;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.45);
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      padding: 0 14px;
+      color: #fff;
+      z-index: 10;
+    }
+
+    .navbar-title {
+      font-size: 21px;
+      font-weight: bold;
+      text-shadow: 0 -1px 1px rgba(0,0,0,0.65);
+      letter-spacing: -0.5px;
+    }
+
+    .navbar-title span {
+      color: #bce0ff;
+      font-weight: normal;
+    }
+
+    .nav-btn {
+      background: -webkit-linear-gradient(top, #5c87bd 0%, #2c5891 50%, #20467a 51%, #183866 100%);
+      background: linear-gradient(to bottom, #5c87bd 0%, #2c5891 50%, #20467a 51%, #183866 100%);
+      border: 1px solid #122b4f;
+      border-radius: 6px;
+      color: #fff;
+      font-size: 13px;
+      font-weight: bold;
+      padding: 6px 10px;
+      text-shadow: 0 -1px 0 rgba(0,0,0,0.6);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), 0 1px 0 rgba(255,255,255,0.25);
+      cursor: pointer;
+    }
+
+    .nav-btn:active {
+      background: #183866;
+    }
+
+    .balance-badge {
+      background: rgba(0, 18, 46, 0.45);
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 14px;
+      padding: 4px 12px;
+      font-size: 14px;
+      font-weight: bold;
+      color: #fff;
+      text-shadow: 0 -1px 0 rgba(0,0,0,0.6);
+      box-shadow: inset 0 1px 3px rgba(0,0,0,0.5);
+    }
+
+    .content {
+      -webkit-flex: 1;
+      flex: 1;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 16px;
+      padding-bottom: 85px;
+    }
+
+    .container {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+
+    .ios-card {
+      background: #ffffff;
+      border: 1px solid #a8b2bd;
+      border-radius: 10px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.12), inset 0 1px 0 #fff;
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+
+    .ios-card-header {
+      background: -webkit-linear-gradient(top, #f7f9fc 0%, #e3e8ef 100%);
+      background: linear-gradient(to bottom, #f7f9fc 0%, #e3e8ef 100%);
+      border-bottom: 1px solid #c5cdd6;
+      padding: 10px 14px;
+      font-weight: bold;
+      font-size: 15px;
+      color: #364559;
+      text-shadow: 0 1px 0 #fff;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      -webkit-align-items: center;
+      align-items: center;
+    }
+
+    .product-grid {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-wrap: wrap;
+      flex-wrap: wrap;
+      margin: 0 -7px;
+    }
+
+    .product-col {
+      width: 50%;
+      padding: 0 7px 14px 7px;
+    }
+
+    @media (min-width: 700px) {
+      .product-col {
+        width: 33.333%;
+      }
+    }
+
+    .product-card {
+      background: #fff;
+      border: 1px solid #aeb8c4;
+      border-radius: 10px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.12);
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-direction: column;
+      flex-direction: column;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .product-img {
+      height: 130px;
+      background: -webkit-linear-gradient(top, #ffffff 0%, #eef3f8 100%);
+      background: linear-gradient(to bottom, #ffffff 0%, #eef3f8 100%);
+      border-bottom: 1px solid #dce3eb;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: center;
+      justify-content: center;
+      font-size: 54px;
+      overflow: hidden;
+    }
+
+    .product-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .product-info {
+      padding: 12px;
+    }
+
+    .product-title {
+      font-size: 16px;
+      font-weight: bold;
+      color: #1c3b66;
+      margin: 0 0 4px 0;
+    }
+
+    .product-desc {
+      font-size: 13px;
+      color: #555;
+      margin: 0 0 8px 0;
+      min-height: 32px;
+    }
+
+    .product-stars {
+      color: #f5a623;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+
+    .product-footer {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      padding: 10px 12px;
+      background: #f4f7fa;
+      border-top: 1px solid #e1e6ed;
+    }
+
+    .product-price {
+      font-size: 17px;
+      font-weight: bold;
+      color: #222;
+    }
+
+    .btn-blue {
+      background: -webkit-linear-gradient(top, #5ba4f5 0%, #2473d6 50%, #1962c2 51%, #1452a8 100%);
+      background: linear-gradient(to bottom, #5ba4f5 0%, #2473d6 50%, #1962c2 51%, #1452a8 100%);
+      border: 1px solid #0f3f85;
+      border-radius: 6px;
+      color: #fff;
+      font-weight: bold;
+      font-size: 14px;
+      padding: 7px 14px;
+      text-shadow: 0 -1px 0 rgba(0,0,0,0.5);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), 0 1px 2px rgba(0,0,0,0.2);
+      cursor: pointer;
+    }
+
+    .btn-blue:active {
+      background: #1452a8;
+    }
+
+    .btn-blue:disabled {
+      opacity: 0.6;
+    }
+
+    .btn-red {
+      background: -webkit-linear-gradient(top, #e86b6b 0%, #c92a2a 50%, #b01e1e 51%, #911414 100%);
+      background: linear-gradient(to bottom, #e86b6b 0%, #c92a2a 50%, #b01e1e 51%, #911414 100%);
+      border: 1px solid #6e0d0d;
+      border-radius: 6px;
+      color: #fff;
+      font-weight: bold;
+      font-size: 14px;
+      padding: 7px 14px;
+      text-shadow: 0 -1px 0 rgba(0,0,0,0.5);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.45), 0 1px 2px rgba(0,0,0,0.2);
+      cursor: pointer;
+    }
+
+    .btn-full {
+      width: 100%;
+      padding: 12px;
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+
+    .form-row {
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+      padding: 12px 14px;
+      border-bottom: 1px solid #dce1e7;
+    }
+
+    .form-row:last-child {
+      border-bottom: none;
+    }
+
+    .form-row label {
+      width: 130px;
+      font-weight: bold;
+      font-size: 15px;
+      color: #2c3a4a;
+    }
+
+    .form-row input, .form-row select {
+      -webkit-flex: 1;
+      flex: 1;
+      border: none;
+      font-size: 15px;
+      color: #1f4578;
+      background: transparent;
+      outline: none;
+    }
+
+    .form-val {
+      -webkit-flex: 1;
+      flex: 1;
+      font-size: 15px;
+      color: #1f4578;
+      font-weight: bold;
+      text-align: right;
+    }
+
+    .preview-box {
+      padding: 12px 14px;
+      text-align: center;
+      background: #f7f9fc;
+      border-bottom: 1px solid #dce1e7;
+    }
+
+    .preview-box img {
+      max-height: 140px;
+      border-radius: 8px;
+      border: 1px solid #aeb8c4;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+    }
+
+    .tabbar {
+      height: 58px;
+      background: -webkit-linear-gradient(top, #3a3d42 0%, #222428 50%, #141517 51%, #0d0e0f 100%);
+      background: linear-gradient(to bottom, #3a3d42 0%, #222428 50%, #141517 51%, #0d0e0f 100%);
+      border-top: 1px solid #000;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.2);
+      display: -webkit-flex;
+      display: flex;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 10;
+    }
+
+    .tab-item {
+      -webkit-flex: 1;
+      flex: 1;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-flex-direction: column;
+      flex-direction: column;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: center;
+      justify-content: center;
+      color: #9ba1a8;
+      font-size: 11px;
+      font-weight: bold;
+      cursor: pointer;
+      margin: 4px 6px;
+      border-radius: 6px;
+    }
+
+    .tab-item.active {
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+      box-shadow: inset 0 1px 2px rgba(0,0,0,0.5);
+    }
+
+    .tab-icon {
+      font-size: 20px;
+      margin-bottom: 2px;
+    }
+
+    .login-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: #d8dee6;
+      z-index: 50;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .login-box {
+      width: 100%;
+      max-width: 420px;
+      text-align: center;
+    }
+
+    .app-logo-big {
+      width: 84px;
+      height: 84px;
+      margin: 0 auto 12px auto;
+      border-radius: 18px;
+      background: -webkit-linear-gradient(top, #66a6ff 0%, #2568c9 50%, #1a53ab 51%, #123e85 100%);
+      background: linear-gradient(to bottom, #66a6ff 0%, #2568c9 50%, #1a53ab 51%, #123e85 100%);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3), inset 0 2px 1px rgba(255,255,255,0.6);
+      display: -webkit-flex;
+      display: flex;
+      -webkit-align-items: center;
+      align-items: center;
+      -webkit-justify-content: center;
+      justify-content: center;
+      font-size: 44px;
+      color: #fff;
+      border: 1px solid #0e3069;
+    }
+
+    .hidden { display: none !important; }
+
+    .order-item {
+      padding: 12px 14px;
+      border-bottom: 1px solid #e1e6ed;
+      display: -webkit-flex;
+      display: flex;
+      -webkit-justify-content: space-between;
+      justify-content: space-between;
+      -webkit-align-items: center;
+      align-items: center;
+    }
+    .order-item:last-child { border-bottom: none; }
+  </style>
+</head>
+<body>
+
+  <!-- TELA DE CONTA INICIAL -->
+  <div id="loginScreen" class="login-overlay">
+    <div class="login-box">
+      <div class="app-logo-big">🛍️</div>
+      <h1 style="margin: 0 0 6px 0; color: #1f4578; text-shadow: 0 1px 0 #fff;">Sellwell</h1>
+      <p id="txtWelcomeSub" style="margin: 0 0 18px 0; color: #4a5868; font-size: 14px;"></p>
+
+      <div class="ios-card" style="text-align: left;">
+        <div class="form-row">
+          <label id="lblLangLogin">Idioma</label>
+          <select id="loginLangSelect" onchange="changeLanguage(this.value)">
+            <option value="pt">Português</option>
+            <option value="en">English</option>
+            <option value="es">Español</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label id="lblUsername">Seu Nome</label>
+          <input type="text" id="usernameInput" placeholder="Ex: Shopper2012">
+        </div>
+      </div>
+
+      <button class="btn-blue btn-full" id="btnStart" onclick="createAccount()">Criar Conta ($1,000.00)</button>
+    </div>
+  </div>
+
+  <!-- BARRA SUPERIOR -->
+  <div class="navbar">
+    <button class="nav-btn" onclick="cycleLanguage()" id="langBtn">🌐 PT</button>
+    <div class="navbar-title">Sell<span>well</span></div>
+    <div class="balance-badge" id="balanceDisplay">$1,000.00</div>
+  </div>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <div class="content">
+    <div class="container">
+
+      <!-- ABA 1: LOJA -->
+      <div id="tabStore">
+        <div class="ios-card">
+          <div class="ios-card-header">
+            <span id="hdrFeatured">Catálogo da Loja Sellwell</span>
+            <button class="nav-btn" style="padding:3px 8px; font-size:12px;" onclick="fetchServerProducts()">↻</button>
+          </div>
+        </div>
+        <div id="loadingMsg" style="text-align:center; padding:20px; color:#555; font-weight:bold;">Carregando produtos do servidor...</div>
+        <div class="product-grid" id="productGrid"></div>
+      </div>
+
+      <!-- ABA 2: VENDER (CRIAR ITEM + UPLOAD DE FOTO) -->
+      <div id="tabSell" class="hidden">
+        <div class="ios-card">
+          <div class="ios-card-header" id="hdrCreateItem">Criar Produto Falso</div>
+          <div class="form-row">
+            <label id="lblItemName">Nome</label>
+            <input type="text" id="newItemName" placeholder="Ex: iPod Classic 160GB">
+          </div>
+          <div class="form-row">
+            <label id="lblItemPrice">Preço ($)</label>
+            <input type="number" id="newItemPrice" step="0.01" placeholder="99.99">
+          </div>
+          <div class="form-row">
+            <label id="lblItemPhoto">Foto</label>
+            <input type="file" id="newItemPhoto" accept="image/*" onchange="handlePhotoSelect(this)">
+          </div>
+          <div id="photoPreviewBox" class="preview-box hidden">
+            <img id="photoPreviewImg" src="" alt="Preview">
+          </div>
+          <div class="form-row">
+            <label id="lblItemIcon">Ícone (Opcional)</label>
+            <select id="newItemIcon">
+              <option value="📱">📱 Smartphone / iPod</option>
+              <option value="🎮">🎮 Video Game</option>
+              <option value="🎧">🎧 Fones / Áudio</option>
+              <option value="👟">👟 Tênis / Moda</option>
+              <option value="🍔">🍔 Comida / Lanche</option>
+              <option value="🧸">🧸 Brinquedo</option>
+              <option value="📺">📺 Eletrônicos</option>
+              <option value="🎸">🎸 Instrumento</option>
+              <option value="🚗">🚗 Veículo</option>
+              <option value="📦">📦 Caixa Surpresa</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label id="lblItemDesc">Descrição</label>
+            <input type="text" id="newItemDesc" placeholder="Detalhes do item...">
+          </div>
+        </div>
+        <button class="btn-blue btn-full" id="btnPublish" onclick="addNewProduct()">Publicar no Servidor</button>
+      </div>
+
+      <!-- ABA 3: PEDIDOS -->
+      <div id="tabOrders" class="hidden">
+        <div class="ios-card">
+          <div class="ios-card-header" id="hdrOrders">Recibos e Pedidos</div>
+          <div id="ordersList"></div>
+        </div>
+      </div>
+
+      <!-- ABA 4: CONTA -->
+      <div id="tabAccount" class="hidden">
+        <div class="ios-card">
+          <div class="ios-card-header" id="hdrAccount">Perfil do Comprador</div>
+          <div class="form-row">
+            <label id="lblAccUser">Usuário</label>
+            <div class="form-val" id="accUserDisplay">-</div>
+          </div>
+          <div class="form-row">
+            <label id="lblAccBal">Saldo</label>
+            <div class="form-val" id="accBalDisplay">$1,000.00</div>
+          </div>
+        </div>
+        <button class="btn-blue btn-full" id="btnEarnMoney" onclick="earnMoney()">💼 Trabalhar (+$250.00)</button>
+        <button class="btn-red btn-full" id="btnReset" onclick="resetApp()">Apagar Conta Local</button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- BARRA INFERIOR -->
+  <div class="tabbar">
+    <div class="tab-item active" id="navStore" onclick="switchTab('Store')">
+      <div class="tab-icon">🏪</div>
+      <div id="tabTxtStore">Loja</div>
+    </div>
+    <div class="tab-item" id="navSell" onclick="switchTab('Sell')">
+      <div class="tab-icon">🏷️</div>
+      <div id="tabTxtSell">Vender</div>
+    </div>
+    <div class="tab-item" id="navOrders" onclick="switchTab('Orders')">
+      <div class="tab-icon">🧾</div>
+      <div id="tabTxtOrders">Pedidos</div>
+    </div>
+    <div class="tab-item" id="navAccount" onclick="switchTab('Account')">
+      <div class="tab-icon">👤</div>
+      <div id="tabTxtAccount">Conta</div>
+    </div>
+  </div>
+
+  <script>
+    var translations = {
+      pt: {
+        welcomeSub: "Sua loja virtual clássica. Crie itens com fotos reais e compre com dinheiro do jogo!",
+        langLabel: "Idioma",
+        username: "Seu Nome",
+        startBtn: "Criar Conta ($1,000.00)",
+        featured: "Catálogo da Loja Sellwell",
+        buyBtn: "Comprar",
+        createHdr: "Criar Produto no Servidor",
+        itemName: "Nome",
+        itemPrice: "Preço ($)",
+        itemPhoto: "Foto da Galeria",
+        itemIcon: "Ícone Reserva",
+        itemDesc: "Descrição",
+        publishBtn: "Publicar na Loja",
+        publishing: "Enviando para o servidor...",
+        ordersHdr: "Recibos e Pedidos",
+        noOrders: "Você ainda não comprou nada.",
+        accHdr: "Perfil do Comprador",
+        accUser: "Usuário",
+        accBal: "Saldo",
+        earnBtn: "💼 Trabalhar (+$250.00)",
+        resetBtn: "Apagar Conta Local",
+        tabStore: "Loja",
+        tabSell: "Vender",
+        tabOrders: "Pedidos",
+        tabAccount: "Conta",
+        alertNoMoney: "Saldo insuficiente! Vá na aba Conta para ganhar mais dinheiro.",
+        alertBought: "Compra realizada com sucesso!",
+        alertFill: "Preencha o nome e um preço válido!",
+        alertPublished: "Item salvo no servidor e publicado!",
+        alertServerErr: "Erro ao conectar com o servidor.",
+        alertEarned: "Você ganhou +$250.00!",
+        confirmReset: "Tem certeza que deseja apagar sua conta local?"
+      },
+      en: {
+        welcomeSub: "Your classic virtual store. Create items with real photos and shop with game money!",
+        langLabel: "Language",
+        username: "Username",
+        startBtn: "Create Account ($1,000.00)",
+        featured: "Sellwell Store Catalog",
+        buyBtn: "Buy",
+        createHdr: "Create Item on Server",
+        itemName: "Name",
+        itemPrice: "Price ($)",
+        itemPhoto: "Photo Library",
+        itemIcon: "Fallback Icon",
+        itemDesc: "Description",
+        publishBtn: "Publish to Store",
+        publishing: "Uploading to server...",
+        ordersHdr: "Receipts & Orders",
+        noOrders: "You haven't bought anything yet.",
+        accHdr: "Shopper Profile",
+        accUser: "Username",
+        accBal: "Balance",
+        earnBtn: "💼 Work (+$250.00)",
+        resetBtn: "Reset Local Account",
+        tabStore: "Store",
+        tabSell: "Sell",
+        tabOrders: "Orders",
+        tabAccount: "Account",
+        alertNoMoney: "Not enough funds! Go to Account tab to earn more money.",
+        alertBought: "Purchase complete!",
+        alertFill: "Please enter a valid name and price!",
+        alertPublished: "Item saved to server and listed!",
+        alertServerErr: "Error connecting to server.",
+        alertEarned: "You earned +$250.00!",
+        confirmReset: "Are you sure you want to delete your local account?"
+      },
+      es: {
+        welcomeSub: "Tu tienda virtual clásica. ¡Crea artículos con fotos reales y compra con dinero del juego!",
+        langLabel: "Idioma",
+        username: "Usuario",
+        startBtn: "Crear Cuenta ($1,000.00)",
+        featured: "Catálogo de la Tienda Sellwell",
+        buyBtn: "Comprar",
+        createHdr: "Crear Artículo en Servidor",
+        itemName: "Nombre",
+        itemPrice: "Precio ($)",
+        itemPhoto: "Foto de Galería",
+        itemIcon: "Icono Alternativo",
+        itemDesc: "Descripción",
+        publishBtn: "Publicar en Tienda",
+        publishing: "Subiendo al servidor...",
+        ordersHdr: "Recibos y Pedidos",
+        noOrders: "Aún no has comprado nada.",
+        accHdr: "Perfil del Comprador",
+        accUser: "Usuario",
+        accBal: "Saldo",
+        earnBtn: "💼 Trabajar (+$250.00)",
+        resetBtn: "Borrar Cuenta Local",
+        tabStore: "Tienda",
+        tabSell: "Vender",
+        tabOrders: "Pedidos",
+        tabAccount: "Cuenta",
+        alertNoMoney: "¡Saldo insuficiente! Ve a la pestaña Cuenta para ganar más dinero.",
+        alertBought: "¡Compra realizada con éxito!",
+        alertFill: "¡Ingresa un nombre y un precio válido!",
+        alertPublished: "¡Artículo guardado en el servidor!",
+        alertServerErr: "Error al conectar con el servidor.",
+        alertEarned: "¡Ganaste +$250.00!",
+        confirmReset: "¿Seguro que quieres borrar tu cuenta local?"
+      }
+    };
+
+    var state = {
+      lang: "pt",
+      user: null,
+      balance: 1000.00,
+      orders: []
+    };
+
+    var serverProducts = [];
+    var selectedImageBase64 = null;
+
+    function loadState() {
+      var saved = localStorage.getItem("sellwell_user_v2");
+      if (saved) {
+        state = JSON.parse(saved);
+      }
+      applyLanguage();
+      if (state.user) {
+        document.getElementById("loginScreen").classList.add("hidden");
+      }
+      fetchServerProducts();
+    }
+
+    function saveState() {
+      localStorage.setItem("sellwell_user_v2", JSON.stringify(state));
+    }
+
+    function changeLanguage(lang) {
+      state.lang = lang;
+      document.getElementById("loginLangSelect").value = lang;
+      saveState();
+      applyLanguage();
+      renderAll();
+    }
+
+    function cycleLanguage() {
+      var order = ["pt", "en", "es"];
+      var next = order[(order.indexOf(state.lang) + 1) % order.length];
+      changeLanguage(next);
+    }
+
+    function applyLanguage() {
+      var t = translations[state.lang];
+      document.getElementById("langBtn").innerText = "🌐 " + state.lang.toUpperCase();
+      document.getElementById("txtWelcomeSub").innerText = t.welcomeSub;
+      document.getElementById("lblLangLogin").innerText = t.langLabel;
+      document.getElementById("lblUsername").innerText = t.username;
+      document.getElementById("btnStart").innerText = t.startBtn;
+      document.getElementById("hdrFeatured").innerText = t.featured;
+      document.getElementById("hdrCreateItem").innerText = t.createHdr;
+      document.getElementById("lblItemName").innerText = t.itemName;
+      document.getElementById("lblItemPrice").innerText = t.itemPrice;
+      document.getElementById("lblItemPhoto").innerText = t.itemPhoto;
+      document.getElementById("lblItemIcon").innerText = t.itemIcon;
+      document.getElementById("lblItemDesc").innerText = t.itemDesc;
+      document.getElementById("btnPublish").innerText = t.publishBtn;
+      document.getElementById("hdrOrders").innerText = t.ordersHdr;
+      document.getElementById("hdrAccount").innerText = t.accHdr;
+      document.getElementById("lblAccUser").innerText = t.accUser;
+      document.getElementById("lblAccBal").innerText = t.accBal;
+      document.getElementById("btnEarnMoney").innerText = t.earnBtn;
+      document.getElementById("btnReset").innerText = t.resetBtn;
+      document.getElementById("tabTxtStore").innerText = t.tabStore;
+      document.getElementById("tabTxtSell").innerText = t.tabSell;
+      document.getElementById("tabTxtOrders").innerText = t.tabOrders;
+      document.getElementById("tabTxtAccount").innerText = t.tabAccount;
+    }
+
+    function createAccount() {
+      var input = document.getElementById("usernameInput").value.trim();
+      state.user = input || "Shopper2012";
+      state.balance = 1000.00;
+      saveState();
+      document.getElementById("loginScreen").classList.add("hidden");
+      renderAll();
+    }
+
+    function formatMoney(val) {
+      return "$" + Number(val).toFixed(2);
+    }
+
+    // Comprime e redimensiona a imagem selecionada da biblioteca do celular/iPad
+    function handlePhotoSelect(input) {
+      if (!input.files || !input.files[0]) {
+        selectedImageBase64 = null;
+        document.getElementById("photoPreviewBox").classList.add("hidden");
+        return;
+      }
+
+      var file = input.files[0];
+      var reader = new FileReader();
+      reader.onload = function(e) {
+        var img = new Image();
+        img.onload = function() {
+          var canvas = document.createElement("canvas");
+          var maxW = 500;
+          var scale = maxW / img.width;
+          if (scale > 1) scale = 1;
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+
+          var ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+          selectedImageBase64 = canvas.toDataURL("image/jpeg", 0.75);
+          document.getElementById("photoPreviewImg").src = selectedImageBase64;
+          document.getElementById("photoPreviewBox").classList.remove("hidden");
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // Busca produtos no servidor real (usando XMLHttpRequest para máxima compatibilidade com iOS 10)
+    function fetchServerProducts() {
+      var loading = document.getElementById("loadingMsg");
+      loading.classList.remove("hidden");
+
+      var xhr = new XMLHttpRequest();
+      xhr.open("GET", "/api/products", true);
+      xhr.onreadystatechange = function() {
+        if (xhr.readyState === 4) {
+          loading.classList.add("hidden");
+          if (xhr.status === 200) {
+            serverProducts = JSON.parse(xhr.responseText);
+            renderAll();
+          } else {
+            alert(translations[state.lang].alertServerErr);
+          }
+        }
+      };
+      xhr.send();
+    }
+
+    function renderAll() {
+      var t = translations[state.lang];
+      document.getElementById("balanceDisplay").innerText = formatMoney(state.balance);
+      document.getElementById("accUserDisplay").innerText = state.user || "-";
+      document.getElementById("accBalDisplay").innerText = formatMoney(state.balance);
+
+      var grid = document.getElementById("productGrid");
+      grid.innerHTML = "";
+      for (var i = 0; i < serverProducts.length; i++) {
+        var p = serverProducts[i];
+        var mediaHtml = p.image
+          ? '<img src="' + p.image + '" alt="Product">'
+          : p.icon;
+
+        var col = document.createElement("div");
+        col.className = "product-col";
+        col.innerHTML =
+          '<div class="product-card">' +
+            '<div>' +
+              '<div class="product-img">' + mediaHtml + '</div>' +
+              '<div class="product-info">' +
+                '<div class="product-title">' + p.name + '</div>' +
+                '<div class="product-desc">' + (p.desc || '') + '</div>' +
+                '<div class="product-stars">★★★★★</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="product-footer">' +
+              '<div class="product-price">' + formatMoney(p.price) + '</div>' +
+              '<button class="btn-blue" onclick="buyProduct(' + p.id + ')">' + t.buyBtn + '</button>' +
+            '</div>' +
+          '</div>';
+        grid.appendChild(col);
+      }
+
+      var ordersList = document.getElementById("ordersList");
+      if (state.orders.length === 0) {
+        ordersList.innerHTML = '<div style="padding:16px; color:#666; text-align:center;">' + t.noOrders + '</div>';
+      } else {
+        ordersList.innerHTML = "";
+        for (var j = state.orders.length - 1; j >= 0; j--) {
+          var o = state.orders[j];
+          var row = document.createElement("div");
+          row.className = "order-item";
+          row.innerHTML =
+            '<div>' +
+              '<strong style="color:#1f4578;">' + o.icon + ' ' + o.name + '</strong><br>' +
+              '<small style="color:#777;">' + o.date + '</small>' +
+            '</div>' +
+            '<div style="font-weight:bold; color:#222;">' + formatMoney(o.price) + '</div>';
+          ordersList.appendChild(row);
+        }
+      }
+    }
+
+    function buyProduct(id) {
+      var t = translations[state.lang];
+      var item = null;
+      for (var i = 0; i < serverProducts.length; i++) {
+        if (serverProducts[i].id === id) {
+          item = serverProducts[i];
+          break;
+        }
+      }
+      if (!item) return;
+
+      if (state.balance < item.price) {
+        alert(t.alertNoMoney);
+        return;
+      }
+
+      state.balance -= item.price;
+      state.orders.push({
+        name: item.name,
+        price: item.price,
+        icon: item.icon || "🛍️",
+        date: new Date().toLocaleDateString()
+      });
+      saveState();
+      renderAll();
+      alert(t.alertBought + " (" + item.name + ")");
+    }
+
+    function addNewProduct() {
+      var t = translations[state.lang];
+      var name = document.getElementById("newItemName").value.trim();
+      var price = parseFloat(document.getElementById("newItemPrice").value);
+      var icon = document.getElementById("newItemIcon").value;
+      var desc = document.getElementById("newItemDesc").value.trim();
+
+      if (!name || isNaN(price) || price <= 0) {
+        alert(t.alertFill);
+        return;
+      }
+
+      var btn = document.getElementById("btnPublish");
+      btn.disabled = true;
+      btn.innerText = t.publishing;
+
+      var payload = JSON.stringify({
+        name: name,
+        price: price,
+        icon: icon,
+        image: selectedImageBase64,
+        desc: desc
+      });
+
+      var xhr = new XMLHttpRequest();
+      xhr.open("POST", "/api/products", true);
+      xhr.setRequestHeader("Content-Type", "application/json");
+      xhr.onreadystatechange = function() {
+        if (xhr.readyState === 4) {
+          btn.disabled = false;
+          btn.innerText = t.publishBtn;
+
+          if (xhr.status === 201) {
+            document.getElementById("newItemName").value = "";
+            document.getElementById("newItemPrice").value = "";
+            document.getElementById("newItemDesc").value = "";
+            document.getElementById("newItemPhoto").value = "";
+            selectedImageBase64 = null;
+            document.getElementById("photoPreviewBox").classList.add("hidden");
+
+            alert(t.alertPublished);
+            fetchServerProducts();
+            switchTab("Store");
+          } else {
+            alert(t.alertServerErr);
+          }
+        }
+      };
+      xhr.send(payload);
+    }
+
+    function earnMoney() {
+      var t = translations[state.lang];
+      state.balance += 250;
+      saveState();
+      renderAll();
+      alert(t.alertEarned);
+    }
+
+    function resetApp() {
+      var t = translations[state.lang];
+      if (confirm(t.confirmReset)) {
+        localStorage.removeItem("sellwell_user_v2");
+        location.reload();
+      }
+    }
+
+    function switchTab(tabName) {
+      var tabs = ["Store", "Sell", "Orders", "Account"];
+      for (var i = 0; i < tabs.length; i++) {
+        document.getElementById("tab" + tabs[i]).classList.add("hidden");
+        document.getElementById("nav" + tabs[i]).classList.remove("active");
+      }
+      document.getElementById("tab" + tabName).classList.remove("hidden");
+      document.getElementById("nav" + tabName).classList.add("active");
+    }
+
+    loadState();
+  </script>
+</body>
+</html>
